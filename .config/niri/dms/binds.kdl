@@ -11,6 +11,9 @@ binds {
     Mod+D hotkey-overlay-title="Rofi Switchter" {
         spawn "rofi" "-show" "combi";
     }    
+    Mod+R hotkey-overlay-title="Run Command" {
+        spawn "rofi" "-show" "run";
+    }
     Mod+V hotkey-overlay-title="Clipboard Manager" {
         spawn "dms" "ipc" "call" "clipboard" "toggle";
     }
