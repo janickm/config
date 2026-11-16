@@ -34,6 +34,7 @@ n = ["new"]
 
 [revsets]
 bookmark-advance-to = "@-"
+git-sign-on-push = "~signed() & mine()"
 
 [templates]
 draft_commit_description = '''
@@ -112,9 +113,6 @@ if(ref.remote(),
 backend = "gpg"
 key = "A85C4836"
 behavior = "own"
-
-[git]
-sign-on-push = true
 
 [remotes.origin]
 fetch-bookmarks = "~pull-request/*"
