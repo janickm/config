@@ -22,8 +22,8 @@
             "output": 128000
           }
         },
-        // AWS is the only route that honours effort (see the output_config note below),
-        // but it carries the 408 flake, so it is not the default.
+        // AWS is the only route that honours effort (see the output_config note below).
+        // It carries an occasional 408 flake but is the default while Azure is bottlenecked.
         "opus-5-5-aws": {
           "id": "aws/anthropic/bedrock-claude-opus-5-5",
           "name": "Claude Opus 5.5 (AWS)",
@@ -164,21 +164,17 @@
             "output": 64000
           }
         },
-        "haiku-4-5-azure": {
-          "id": "azure/anthropic/claude-haiku-4-5",
-          "name": "Claude Haiku 4.5 (Azure)",
+        // Gateway dropped Haiku 4.5 (403 key_model_access_denied, 2026-09); 5.5 is the
+        // only Haiku listed. Limits from /v1/model/info. No variants: effort unverified.
+        "haiku-5-5-aws": {
+          "id": "aws/anthropic/bedrock-claude-haiku-5-5",
+          "name": "Claude Haiku 5.5 (AWS)",
           "reasoning": true,
           "tool_call": true,
           "attachment": true,
           "limit": {
-            "context": 200000,
-            "output": 64000
-          },
-          "variants": {
-            "medium": { "reasoningEffort": "medium" },
-            "low":    { "reasoningEffort": "low" },
-            "high":   { "reasoningEffort": "high" },
-            "max":    { "reasoningEffort": "max" }
+            "context": 1000000,
+            "output": 128000
           }
         },
         // Accepts reasoning_effort but does not act on it: reasoning_tokens stayed flat
@@ -514,6 +510,9 @@
       }
     }
   },
+  // Now AWS (switched back): Azure became bottlenecked and needs re-runs, which costs
+  // more than the AWS 408 flake. History of why it was Azure for a while:
+  //
   // Azure, NOT aws: the gateway's AWS/Bedrock route flakes on a large fraction of
   // streaming requests, returning HTTP 408 in ~0.6s with `litellm.Timeout:
   // BedrockException: Connection timed out ... time taken=0.004 seconds`. The message is
@@ -545,8 +544,8 @@
   // median completion tokens), so steerable effort and a reliable route are currently
   // mutually exclusive for Opus 5.5. Older opus-4-6 / sonnet-4-6 / haiku-4-5 still honour
   // plain `reasoning_effort` on Azure and keep their variants.
-  "model": "nvidia-inference/opus-5-5-azure",
-  "small_model": "nvidia-inference/haiku-4-5-azure",
+  "model": "nvidia-inference/opus-5-5-aws",
+  "small_model": "nvidia-inference/haiku-5-5-aws",
   // The hidden system agents (compaction, summary) send a toolless request over
   // history that contains tool-call/tool-result blocks. Anthropic-on-Bedrock and
   // Anthropic-on-Azure reject this ("doesn't support tool calling without tools="),
