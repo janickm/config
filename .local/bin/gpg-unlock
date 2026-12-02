@@ -59,7 +59,8 @@
 
 set -u
 
-PRESET=/usr/lib/gnupg/gpg-preset-passphrase
+# Debian/Ubuntu ship it in /usr/lib/gnupg; NixOS and most others put it on PATH.
+PRESET="${GPG_PRESET_PASSPHRASE:-$(command -v gpg-preset-passphrase 2>/dev/null || echo /usr/lib/gnupg/gpg-preset-passphrase)}"
 # Passphrase stash, encrypted to a dedicated RSA key. Persists across reboots,
 # so 'gpg-unlock --store' only ever needs running once.
 STASH="${GPG_UNLOCK_STASH:-$HOME/.local/state/gpg-unlock.stash}"
@@ -307,7 +308,8 @@ HELP
 
     # gpg-agent must accept presets. gpgconf does not expose
     # allow-preset-passphrase, so grep the config file instead.
-    if grep -qs "^[[:space:]]*allow-preset-passphrase" "${GNUPGHOME:-$HOME/.gnupg}/gpg-agent.conf"; then
+    # Also check the system-wide file (NixOS: programs.gnupg.agent.settings).
+    if grep -qs "^[[:space:]]*allow-preset-passphrase" "${GNUPGHOME:-$HOME/.gnupg}/gpg-agent.conf" /etc/gnupg/gpg-agent.conf; then
       echo "[ok]   allow-preset-passphrase present in gpg-agent.conf"
     else
       echo "[FAIL] add 'allow-preset-passphrase' to ${GNUPGHOME:-$HOME/.gnupg}/gpg-agent.conf," >&2
