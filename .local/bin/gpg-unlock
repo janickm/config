@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # gpg-unlock -- re-prime the gpg-agent passphrase cache for the signing key.
 #
 # Uses gpg-preset-passphrase so no interactive pinentry/TTY is needed, which

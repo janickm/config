@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tsh-tmux -- persistent shell on a Teleport-only host, without mosh.
 #
 # WHY

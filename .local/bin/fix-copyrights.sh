@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Check if copyright statements include the current year
 # If current year is missing, offer to add it
