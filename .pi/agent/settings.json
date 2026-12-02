@@ -1,8 +1,8 @@
 {
-  "lastChangelogVersion": "0.87.1",
+  "lastChangelogVersion": "1.6.1",
   "defaultProvider": "nvidia-inference",
   "defaultModel": "azure/anthropic/claude-opus-5-5",
-  "theme": "opencode",
+  "theme": "dark",
   "defaultThinkingLevel": "medium",
   "hideThinkingBlock": false
 }
