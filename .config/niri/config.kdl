@@ -400,3 +400,14 @@ window-rule {
         // width 8
     }
 }
+
+// Prisma Access Agent tray popup (PAGui, X11 via xwayland-satellite). It
+// closes itself when it loses focus; with focus-follows-mouse, centring it
+// meant the pointer crossed other windows on the way and focus moved away.
+// Open it focused in the top-right corner, next to the bar's tray.
+window-rule {
+    match app-id="^PAGui$"
+    open-floating true
+    open-focused true
+    default-floating-position x=8 y=8 relative-to="top-right"
+}
