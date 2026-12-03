@@ -156,6 +156,15 @@ input {
     // mod-key "Super"
     // mod-key-nested "Alt"
 }
+// Fallback cursor theme. DMS owns dms/cursor.kdl and empties it whenever its
+// own theme is "System Default", which leaves niri with no theme at all and a
+// giant built-in fallback cursor on scale-1 outputs. This block is included
+// before dms/cursor.kdl, so a theme set in DMS still wins.
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
