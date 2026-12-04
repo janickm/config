@@ -52,5 +52,4 @@ gtk-single-instance = true
 
 # Theme
 # theme = dankcolors
-config-file = ?auto/theme.ghostty
-theme = GitHub Dark
+theme = Adwaita Dark
