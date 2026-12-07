@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# Newest LearnHarness AppImage, native Wayland.
+app=$(ls -1v ~/Applications/LearnHarness-*-x86_64.AppImage | tail -1)
+if command -v appimage-run >/dev/null; then
+  exec appimage-run "$app" --ozone-platform=wayland "$@"
+fi
+# Fallback until the system config with appimage-run is switched to.
+exec nix shell nixpkgs#appimage-run -c appimage-run "$app" --ozone-platform=wayland "$@"
