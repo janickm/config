@@ -123,6 +123,27 @@ remove_worktree = "prefix+shift+k"
 # navigate_pane_up = "k"
 # navigate_pane_right = "l"     # right arrow always focuses the pane to the right
 
+# --- Plugin bindings (added 2026-12-09) ---
+# prefix+o is the default open_notification_target, so OmniSearch uses f/F instead.
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "herdr.omnisearch.open-live"
+description = "omnisearch: live panes (titles + content)"
+
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "herdr.omnisearch.open-archive"
+description = "omnisearch: archived sessions"
+
+# Own plugin: ~/.agents/herdr-plugins/agent-flags (popup: p/b/r/d toggle, x clear)
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "janickm.agent-flags.pick"
+description = "agent flag: set / toggle"
+
 # Custom commands use the same binding syntax.
 # type = "shell" runs detached in the background.
 # type = "pane" opens a temporary pane and closes it when the command exits.
@@ -191,6 +212,7 @@ confirm_close = true
 
 agent_panel_sort = "spaces"
 
+status_indicators = "dots"
 [ui.toast]
 # off = disable pop-up notifications
 # herdr = show in-app toasts
@@ -209,7 +231,13 @@ delivery = "system"
 [ui.sidebar.agents]
 row_gap = 0
 # default: [["state_icon","machine","workspace","tab"],["agent"]]
-rows = [["state_icon", "machine", "workspace"]]
+# $flag (janickm.agent-flags): empty unless set via prefix+t, so rows stay short.
+rows = [["state_icon", "machine", "workspace", { token = "$flag", bold = true, rules = [
+  { equals = "‖",       fg = "#89b4fa" },
+  { equals = "⊘",       fg = "#f38ba8" },
+  { equals = "◉",       fg = "#f9e2af" },
+  { equals = "✓",       fg = "#a6e3a1" },
+] }]]
 
 [ui.sidebar.spaces]
 row_gap = 0
