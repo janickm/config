@@ -398,6 +398,7 @@ include "dms/binds.kdl"
 include "dms/outputs.kdl"
 include "dms/cursor.kdl"
 include "dms/windowrules.kdl"
+include "dms/input.kdl"
 
 // rules for terminal
 window-rule {
