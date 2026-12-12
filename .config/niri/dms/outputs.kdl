@@ -4,11 +4,13 @@ output "LG Electronics 27GL850 909NTUWF4718" {
     mode "2560x1440@144.000"
     scale 1
     position x=0 y=0
+    variable-refresh-rate on-demand=true
 }
 
 output "Samsung Display Corp. 0x4202 Unknown" {
     mode "3840x2400@120.000"
     scale 2
     position x=2560 y=0
+    variable-refresh-rate on-demand=true
 }
 
