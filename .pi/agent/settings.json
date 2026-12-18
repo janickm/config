@@ -3,5 +3,6 @@
   "defaultModel": "azure/anthropic/claude-opus-5-5",
   "theme": "system",
   "defaultThinkingLevel": "medium",
-  "hideThinkingBlock": false
+  "hideThinkingBlock": false,
+  "packages": ["npm:pi-open-tui"]
 }
