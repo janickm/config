@@ -4,5 +4,7 @@
   "theme": "system",
   "defaultThinkingLevel": "medium",
   "hideThinkingBlock": false,
-  "packages": ["npm:pi-open-tui"]
+  "packages": [
+    "npm:pi-open-tui"
+  ]
 }
